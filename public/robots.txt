@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
-Sitemap: https://tronix365.com/sitemap.xml
+
+Sitemap: https://www.tronix365.in/sitemap.xml
+Sitemap: https://www.tronix365.in/e-commerse/sitemap.xml

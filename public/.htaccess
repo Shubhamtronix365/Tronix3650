@@ -1,6 +1,19 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Redirect HTTP to HTTPS for Tronix365 domains (proxy-safe)
+  RewriteCond %{HTTP_HOST} ^(www\.)?tronix365\.(in|com)$ [NC]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://www.tronix365.in%{REQUEST_URI} [R=301,L]
+
+  # Redirect non-www tronix365.in and tronix365.com to https://www.tronix365.in
+  RewriteCond %{HTTP_HOST} ^(www\.)?tronix365\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^tronix365\.in$ [NC]
+  RewriteRule ^ https://www.tronix365.in%{REQUEST_URI} [R=301,L]
+
+  # SPA fallback (keeps existing files and subdirectories like /e-commerse/ untouched)
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

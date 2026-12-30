@@ -72,7 +72,9 @@ Tronix3650/
 
 ### 📦 Installed Frontend Packages (NPM)
 - `axios` → API requests to FastAPI backend
-- `react-router-dom` → Page routing (`/`, `/success`, `/failure`)
+- `react-router-dom` → Page routing (`/`, `/internship`, `/intership`, `/apply`, `/ecoomerse`, `/success`, `/failure`)
+- `three` & `@types/three` → Real-time 3D procedural 6-axis robotics arm & PCB test fixture hero stage
+- `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` (dev) → Frontend unit & routing tests
 - `lucide-react` / `material-symbols` → Icons & UI elements
 
 ### 📦 Installed Backend Packages (Python)
@@ -81,6 +83,7 @@ Tronix3650/
 - `sqlalchemy` → Database ORM
 - `psycopg2-binary` → PostgreSQL database adapter
 - `email-validator` → Email syntax and deliverability checks
+- `pytest`, `httpx` → Backend API & regression test suite
 
 ---
 
