@@ -752,3 +752,6 @@ dist
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
 .vite/
+
+# Uploaded applicant resumes (never commit PII)
+backend/uploads/
