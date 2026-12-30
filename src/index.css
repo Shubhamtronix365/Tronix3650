@@ -2,6 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Tronix365 Industrial Laboratory Design Tokens */
+:root {
+    color-scheme: dark;
+    --t365-graphite-950: #0B1018;
+    --t365-graphite-900: #111924;
+    --t365-titanium-800: #182330;
+    --t365-titanium-700: #223042;
+    --t365-steel-600: #2E4057;
+    --t365-cyan-400: #00D9F5;
+    --t365-cyan-500: #00B8D4;
+    --t365-orange-500: #FF7438;
+    --t365-orange-600: #E05A22;
+    --t365-ink-100: #EAF2F8;
+    --t365-ink-400: #91A4B7;
+    --t365-ink-600: #5C7085;
+
+    --bg-canvas: var(--t365-graphite-950);
+    --bg-surface: var(--t365-titanium-800);
+    --bg-surface-subtle: var(--t365-graphite-900);
+    --border-structural: rgba(145, 164, 183, 0.16);
+    --border-active: rgba(0, 217, 245, 0.45);
+    --text-primary: var(--t365-ink-100);
+    --text-secondary: var(--t365-ink-400);
+    --text-muted: var(--t365-ink-600);
+    --accent-primary: var(--t365-cyan-400);
+    --accent-primary-ink: #06131A;
+    --accent-signal: var(--t365-orange-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto !important; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar { width: 8px; }
 ::-webkit-scrollbar-track { background: #0e0e0e; }
