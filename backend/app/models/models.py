@@ -67,3 +67,22 @@ class Coupon(Base):
     code = Column(String(50), unique=True, index=True)
     is_used = Column(Boolean, default=False)
     created_at = Column(DateTime, default=get_ist_time)
+
+
+class Application(Base):
+    __tablename__ = "applications"
+
+    id = Column(Integer, primary_key=True, index=True)
+    role_id = Column(String(80), nullable=False, index=True)
+    role_title = Column(String(120), nullable=False)
+    name = Column(String(100), nullable=False)
+    email = Column(String(120), nullable=False, index=True)
+    phone = Column(String(30), nullable=False)
+    education = Column(String(200), nullable=False)
+    experience = Column(String(150), nullable=True)
+    portfolio_url = Column(String(300), nullable=True)
+    cover_note = Column(Text, nullable=True)
+    resume_filename = Column(String(255), nullable=False)
+    resume_stored_path = Column(String(500), nullable=False)
+    status = Column(String(30), default="received")
+    created_at = Column(DateTime, default=get_ist_time)

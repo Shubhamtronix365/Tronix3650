@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, Base
-from .routers import registration, payment, seats
+from .routers import registration, payment, seats, applications
 from fastapi import Request
 from fastapi.responses import JSONResponse
 import logging
@@ -45,6 +45,7 @@ async def global_exception_handler(request: Request, exc: Exception):
 app.include_router(registration.router, prefix="/api", tags=["Registration"])
 app.include_router(payment.router, prefix="/api/payment", tags=["Payment"])
 app.include_router(seats.router, prefix="/api/seats", tags=["Seats"])
+app.include_router(applications.router, prefix="/api", tags=["Applications"])
 
 @app.get("/api/health")
 def health_check():

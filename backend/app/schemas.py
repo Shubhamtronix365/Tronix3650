@@ -38,3 +38,14 @@ class SeatResponse(BaseModel):
     booked_seats: int
     available_seats: int
     early_bird_available: int
+
+
+class ApplicationResponse(BaseModel):
+    id: int
+    role_id: str
+    role_title: str
+    status: str
+    submitted_at: datetime
+
+    class Config:
+        from_attributes = True
