@@ -8,3 +8,5 @@ pydantic
 email-validator
 requests
 python-multipart
+pytest
+httpx
