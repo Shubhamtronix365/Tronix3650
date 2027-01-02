@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Footer from '../components/Footer';
 import HeroRoboticsStage from '../components/HeroRoboticsStage';
+import JobDetailModal from '../components/JobDetailModal';
 import { DEPARTMENTS, JOBS, filterRolesByDepartment } from '../data/jobs';
 
 const CAPABILITIES = [
@@ -38,17 +39,18 @@ const WORKING_PRINCIPLES = [
   },
   {
     label: 'Pune R&D Lab Since 2017',
-    text: 'Operating near Sinhgad College Campus in Vadgaon Budruk, Pune, combining industrial R&D projects with hands-on technical mentorship.',
+    text: 'Operating near Sinhgad College Campus in Vadgaon Budruk, Pune, combining industrial R&D builds with hands-on technical mentorship.',
   },
   {
-    label: 'Multidisciplinary Collaboration',
-    text: 'Mechanical, embedded, PCB, and commercial teams work side by side at the same lab benches rather than in isolated silos.',
+    label: 'Shared Lab Floor',
+    text: 'Mechanical, embedded, PCB, and commercial teams work side by side at the bench so hardware issues get resolved on the spot.',
   },
 ];
 
 const Tronix365Home = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [selectedDepartment, setSelectedDepartment] = useState('All');
+  const [selectedJob, setSelectedJob] = useState(null);
 
   const filteredJobs = filterRolesByDepartment(JOBS, selectedDepartment);
 
@@ -196,25 +198,25 @@ const Tronix365Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               <div className="lg:col-span-5 text-left">
-                <p className="font-plex-mono text-xs tracking-wider text-[#00D9F5] mb-4">
+                <p className="t365-label-mono text-[#00D9F5] mb-4">
                   TRONIX365 ENGINEERING LABS · PUNE
                 </p>
-                <h1 className="font-space text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.025em] leading-[1.06] text-[#EAF2F8]">
+                <h1 className="t365-hero-title">
                   Build the Future with Tronix365
                 </h1>
-                <p className="mt-5 font-inter text-base sm:text-lg leading-relaxed text-[#91A4B7] max-w-[52ch]">
-                  Precision robotics, embedded systems, industrial IoT, PCB design, and 3D prototyping—engineered from concept to deployment.
+                <p className="mt-5 t365-body-lead max-w-[50ch]">
+                  We design and build robotic manipulators, embedded controllers, industrial IoT dataloggers, and custom PCBs in our Pune lab.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <a
                     href="#careers"
-                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-[4px] bg-[#00D9F5] hover:bg-[#00B8D4] text-[#06131A] font-space font-semibold text-sm sm:text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
+                    className="t365-btn-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
                   >
                     Explore Opportunities
                   </a>
                   <Link
                     to="/apply"
-                    className="inline-flex items-center justify-center px-6 py-3.5 rounded-[4px] border border-[rgba(145,164,183,0.28)] hover:border-[#00D9F5] text-[#EAF2F8] font-space font-medium text-sm sm:text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
+                    className="t365-btn-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
                   >
                     Apply Now
                   </Link>
@@ -235,14 +237,14 @@ const Tronix365Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
               <div className="lg:col-span-5">
-                <p className="font-plex-mono text-xs tracking-wider text-[#91A4B7] mb-3">
+                <p className="t365-label-mono text-[#91A4B7] mb-3">
                   ENGINEERING CAPABILITIES
                 </p>
-                <h2 className="font-space text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#EAF2F8]">
-                  Hardware R&amp;D built on bench discipline.
+                <h2 className="t365-section-title">
+                  From schematic to field hardware.
                 </h2>
-                <p className="mt-4 font-inter text-base text-[#91A4B7] leading-relaxed max-w-[48ch]">
-                  Since 2017, Tronix365 has focused on practical electronics and automation—bridging custom PCB layout, deterministic firmware, mechanical fabrication, and industrial IoT telemetry.
+                <p className="mt-4 t365-body max-w-[48ch]">
+                  Since 2017, Tronix365 has delivered industrial electronics and automation projects in Pune. Our engineers handle PCB layout, firmware, mechanical fabrication, and IoT telemetry under one roof.
                 </p>
               </div>
 
@@ -275,11 +277,11 @@ const Tronix365Home = () => {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
-              <p className="font-plex-mono text-xs tracking-wider text-[#00D9F5] mb-3">
+              <p className="t365-label-mono text-[#00D9F5] mb-3">
                 LABORATORY WORKSPACES
               </p>
-              <h2 className="font-space text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#EAF2F8]">
-                Where prototypes become production hardware.
+              <h2 className="t365-section-title">
+                Inside the Pune Engineering Lab.
               </h2>
             </div>
 
@@ -370,14 +372,14 @@ const Tronix365Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
               <div>
-                <p className="font-plex-mono text-xs tracking-wider text-[#00D9F5] mb-3">
+                <p className="t365-label-mono text-[#00D9F5] mb-3">
                   CAREER OPPORTUNITIES
                 </p>
-                <h2 className="font-space text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#EAF2F8]">
-                  Join the engineering &amp; lab team.
+                <h2 className="t365-section-title">
+                  Engineering &amp; Lab Roles
                 </h2>
-                <p className="mt-3 font-inter text-sm sm:text-base text-[#91A4B7] max-w-[62ch]">
-                  Our Engineering Intern cohort is open for registration. Additional full-time roles accept talent-pipeline applications as project teams expand.
+                <p className="mt-3 t365-body max-w-[60ch]">
+                  Select any role to inspect full responsibilities and qualifications. Our Engineering Intern cohort is open now, and full-time roles accept talent-pipeline applications.
                 </p>
               </div>
               <Link
@@ -439,7 +441,13 @@ const Tronix365Home = () => {
                         </span>
                       </div>
                       <h3 className="font-space text-xl font-semibold text-[#EAF2F8]">
-                        {job.title}
+                        <button
+                          type="button"
+                          onClick={() => setSelectedJob(job)}
+                          className="text-left hover:text-[#00D9F5] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00D9F5] rounded-[2px]"
+                        >
+                          {job.title}
+                        </button>
                       </h3>
                       <p className="mt-1 font-plex-mono text-xs text-[#5C7085]">
                         {job.location} · {job.employmentType}
@@ -462,7 +470,14 @@ const Tronix365Home = () => {
                       </div>
                     </div>
 
-                    <div className="lg:col-span-3 flex lg:justify-end items-center gap-3 pt-1">
+                    <div className="lg:col-span-3 flex flex-wrap lg:justify-end items-center gap-3 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => setSelectedJob(job)}
+                        className="px-4 py-2 rounded-[4px] border border-[rgba(145,164,183,0.24)] hover:border-[#00D9F5] text-sm font-space font-medium text-[#91A4B7] hover:text-[#EAF2F8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00D9F5]"
+                      >
+                        View Details
+                      </button>
                       <Link
                         to={`/apply?role=${job.id}`}
                         className="px-4 py-2 rounded-[4px] bg-[#182330] hover:bg-[#223042] border border-[rgba(145,164,183,0.24)] hover:border-[#00D9F5] text-sm font-space font-medium text-[#EAF2F8] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00D9F5]"
@@ -489,11 +504,11 @@ const Tronix365Home = () => {
         <section className="py-16 lg:py-24 bg-[#111924] border-b border-[rgba(145,164,183,0.12)]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl mb-12">
-              <p className="font-plex-mono text-xs tracking-wider text-[#91A4B7] mb-3">
+              <p className="t365-label-mono text-[#91A4B7] mb-3">
                 WORKING AT TRONIX365
               </p>
-              <h2 className="font-space text-3xl sm:text-4xl font-semibold tracking-[-0.02em] text-[#EAF2F8]">
-                Built for engineers who like working hardware.
+              <h2 className="t365-section-title">
+                How We Work in the Lab
               </h2>
             </div>
 
@@ -520,20 +535,20 @@ const Tronix365Home = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="bg-[#182330] border border-[rgba(0,217,245,0.28)] rounded-[6px] p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-8">
-                <p className="font-plex-mono text-xs text-[#00D9F5] mb-2">
+                <p className="t365-label-mono text-[#00D9F5] mb-2">
                   TRAINING &amp; INTERNSHIP COHORT
                 </p>
-                <h2 className="font-space text-2xl sm:text-3xl font-semibold text-[#EAF2F8]">
+                <h2 className="t365-section-title text-2xl sm:text-3xl">
                   45-Day Embedded Systems &amp; IoT Internship
                 </h2>
-                <p className="mt-3 font-inter text-sm sm:text-base text-[#91A4B7] max-w-[60ch] leading-relaxed">
-                  Master Arduino, ESP32, PCB design, soldering, sensor integration, and robotics fundamentals with live seat tracking and hands-on lab mentorship in Pune.
+                <p className="mt-3 t365-body max-w-[60ch]">
+                  Hands-on lab training in Pune covering Arduino, ESP32, PCB design, soldering, sensor interfacing, and robotics assembly with live seat availability.
                 </p>
               </div>
               <div className="lg:col-span-4 flex lg:justify-end">
                 <Link
                   to="/internship"
-                  className="inline-flex items-center justify-center px-6 py-3.5 rounded-[4px] bg-[#00D9F5] hover:bg-[#00B8D4] text-[#06131A] font-space font-semibold text-sm sm:text-base transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00D9F5]"
+                  className="t365-btn-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00D9F5]"
                 >
                   View Internship Program
                 </Link>
@@ -546,17 +561,17 @@ const Tronix365Home = () => {
         <section className="py-16 lg:py-20 bg-[#0B1018]">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
             <div>
-              <h2 className="font-space text-2xl sm:text-3xl font-semibold text-[#EAF2F8]">
-                Ready to build with our lab?
+              <h2 className="t365-section-title text-2xl sm:text-3xl">
+                Apply to Join the Lab
               </h2>
-              <p className="mt-2 font-inter text-sm sm:text-base text-[#91A4B7] max-w-[56ch]">
-                Share your resume, schematics, firmware repositories, or CAD portfolio through our application portal.
+              <p className="mt-2 t365-body max-w-[56ch]">
+                Send your resume along with schematics, firmware repositories, or CAD work you have built.
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
               <Link
                 to="/apply"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-[4px] bg-[#00D9F5] hover:bg-[#00B8D4] text-[#06131A] font-space font-semibold text-sm sm:text-base transition-colors"
+                className="t365-btn-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
               >
                 Start Application
               </Link>
@@ -564,7 +579,7 @@ const Tronix365Home = () => {
                 href="https://www.tronix365.in/e-commerse/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-[4px] border border-[rgba(145,164,183,0.28)] hover:border-[#00D9F5] text-[#EAF2F8] font-space font-medium text-sm sm:text-base transition-colors"
+                className="t365-btn-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
               >
                 Visit E-Commerce Store
               </a>
@@ -576,6 +591,8 @@ const Tronix365Home = () => {
       <div id="contact">
         <Footer />
       </div>
+
+      <JobDetailModal job={selectedJob} onClose={() => setSelectedJob(null)} />
     </div>
   );
 };
