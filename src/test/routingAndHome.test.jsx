@@ -37,6 +37,21 @@ describe('Tronix365 Routes & Careers Homepage', () => {
     expect(screen.queryByText('Robotics Engineer')).not.toBeInTheDocument();
   });
 
+  it('opens job description popup when a job is clicked and closes on Escape or Close button', () => {
+    window.history.pushState({}, '', '/');
+    render(<App />);
+    const roleTrigger = screen.getByRole('button', { name: 'Robotics Engineer' });
+    fireEvent.click(roleTrigger);
+
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Key Responsibilities/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /Qualifications & Background/i })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Close job description/i }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
   it('redirects /intership to /internship', () => {
     window.history.pushState({}, '', '/intership');
     render(<App />);

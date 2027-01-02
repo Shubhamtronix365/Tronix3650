@@ -26,6 +26,10 @@ describe('Tronix365 Jobs Catalog', () => {
       expect(['open', 'interest']).toContain(job.status);
       expect(Array.isArray(job.skills)).toBe(true);
       expect(job.skills.length).toBeGreaterThan(0);
+      expect(Array.isArray(job.responsibilities)).toBe(true);
+      expect(job.responsibilities.length).toBeGreaterThanOrEqual(3);
+      expect(Array.isArray(job.qualifications)).toBe(true);
+      expect(job.qualifications.length).toBeGreaterThanOrEqual(2);
     }
   });
 
