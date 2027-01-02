@@ -143,14 +143,14 @@ const Apply = () => {
 
       <main id="apply-main" className="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="mb-10">
-          <p className="font-plex-mono text-xs tracking-wider text-[#00D9F5] mb-3">
+          <p className="t365-label-mono text-[#00D9F5] mb-3">
             CAREERS &amp; TALENT PIPELINE · PUNE LAB
           </p>
-          <h1 className="font-space text-3xl sm:text-4xl font-bold tracking-[-0.02em] text-[#EAF2F8]">
+          <h1 className="t365-section-title text-3xl sm:text-4xl">
             Apply to Tronix365
           </h1>
-          <p className="mt-3 font-inter text-base text-[#91A4B7] max-w-[60ch]">
-            Submit your engineering profile, portfolio, and resume. For our 45-Day Embedded &amp; IoT Internship cohort, you can also enroll directly on the{' '}
+          <p className="mt-3 t365-body max-w-[60ch]">
+            Send your engineering profile, portfolio, and resume for lab review. To enroll directly in our 45-Day Embedded &amp; IoT cohort, visit the{' '}
             <Link to="/internship" className="text-[#00D9F5] underline underline-offset-4 hover:text-[#EAF2F8]">
               Internship page
             </Link>
@@ -370,7 +370,7 @@ const Apply = () => {
 
             <div className="pt-2 border-t border-[rgba(145,164,183,0.14)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <p className="font-inter text-xs text-[#91A4B7] max-w-[48ch]">
-                Privacy notice: Your application and resume are stored privately for recruitment review at Tronix365 Engineering Labs and are never published or shared publicly.
+                Privacy: Your application and resume are stored privately for Tronix365 Engineering Labs hiring review and are never shared publicly.
               </p>
               <button
                 type="submit"

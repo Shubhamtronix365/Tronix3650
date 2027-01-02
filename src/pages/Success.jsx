@@ -3,20 +3,22 @@ import { Link } from 'react-router-dom';
 
 const Success = () => {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-tronix-dark tech-bg px-4">
-            <div className="max-w-md w-full bg-[#111] border border-green-500/30 p-8 rounded-xl shadow-2xl shadow-green-500/20 text-center">
-                <div className="w-20 h-20 bg-green-500/10 rounded-full flex items-center justify-center mx-auto mb-6">
-                    <svg className="w-10 h-10 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+        <div className="min-h-screen flex items-center justify-center bg-[#0B1018] px-4">
+            <div className="max-w-md w-full bg-[#182330] border border-[#00D9F5]/40 p-8 rounded-[6px] text-center">
+                <div className="w-16 h-16 bg-[#00D9F5]/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg className="w-8 h-8 text-[#00D9F5]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
                     </svg>
                 </div>
-                <h1 className="text-3xl font-bold text-white mb-4">Registration Successful!</h1>
-                <p className="text-gray-400 mb-8">
-                    Thank you for enrolling in the Tronix365 Internship Program. A confirmation email has been sent to your registered email address.
+                <h1 className="font-space text-2xl sm:text-3xl font-bold text-[#EAF2F8] mb-3">
+                    Registration Successful
+                </h1>
+                <p className="font-inter text-sm sm:text-base text-[#91A4B7] mb-8 leading-relaxed">
+                    Your seat for the Tronix365 Internship Program is confirmed. A receipt and schedule details have been sent to your registered email.
                 </p>
                 <Link
                     to="/"
-                    className="inline-block w-full py-3 bg-green-600 text-white font-bold rounded-lg hover:bg-green-500 transition duration-300"
+                    className="t365-btn-primary w-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D9F5]"
                 >
                     Return to Home
                 </Link>
